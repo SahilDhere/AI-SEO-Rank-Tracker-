@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useAuth, useClerk } from "@clerk/clerk-react";
 
 // const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+const BACKEND_URL = "https://ai-seo-rank-tracker-0iqg.onrender.com"
 
 
 interface Usage {
