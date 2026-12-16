@@ -47,12 +47,12 @@ const createLimit = (type, message) => async (req, res, next) => {
             { returnDocument: "after" }
         );
 
-        console.log("UPDATED USER:", updated);
+        // console.log("UPDATED USER:", updated);
 
-if (updated) {
-    console.log("ANALYSIS COUNT:", updated.analysisCount);
-    console.log("LAST ANALYSIS DATE:", updated.lastAnalysisDate);
-}
+        // if (updated) {
+        //     console.log("ANALYSIS COUNT:", updated.analysisCount);
+        //     console.log("LAST ANALYSIS DATE:", updated.lastAnalysisDate);
+        // }
 
         if (!updated) {
             return res.status(429).json({
