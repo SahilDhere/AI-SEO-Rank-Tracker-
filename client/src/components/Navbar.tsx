@@ -1,10 +1,9 @@
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import {
     Search,
     BarChart3,
     History,
-    LogOut,
     Menu,
     X,
     Target,
@@ -18,19 +17,13 @@ import { useApp } from "../context/AppContext";
 import { UserButton } from "@clerk/clerk-react";
 
 export default function Navbar() {
-    const { user, isSignedIn, logout } = useApp();
+    const { user, isSignedIn } = useApp();
 
     const { theme, setTheme } = useTheme();
-    const navigate = useNavigate();
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
 
     const isFree = user?.plan === "free";
-
-    const handleLogout = () => {
-        logout();
-        navigate("/");
-    };
 
     const isActive = (path: string) => location.pathname === path;
 
