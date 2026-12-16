@@ -8,10 +8,19 @@ const FIELDS = {
 };
 
 // Midnight UTC (5:30 AM IST)
+// const startOfToday = () => {
+//     const d = new Date();
+//     d.setUTCHours(0, 0, 0, 0);
+//     return d;
+// };
+
+// Midnight India time (IST is UTC + 5:30)
+const IST_OFFSET = 5.5 * 60 * 60 * 1000;
+
 const startOfToday = () => {
-    const d = new Date();
+    const d = new Date(Date.now() + IST_OFFSET);
     d.setUTCHours(0, 0, 0, 0);
-    return d;
+    return new Date(d.getTime() - IST_OFFSET);
 };
 
 // How many used today (0 if the last use was on an earlier day)
