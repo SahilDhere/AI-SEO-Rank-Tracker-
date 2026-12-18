@@ -10,7 +10,13 @@ import { startRankTrackingCron } from './cron/rankTrackingCron.js';
 connectDB();
 const app = express()
 
-app.use(cors())
+// app.use(cors())
+app.use(cors({
+  origin: ["https://study-mate-ai-1-rdzs.onrender.com", "http://localhost:5173"],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
+
 app.use(express.json())
 
 app.get('/', (req , res)=>{
