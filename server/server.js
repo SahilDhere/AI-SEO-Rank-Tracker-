@@ -12,7 +12,7 @@ const app = express()
 
 // app.use(cors())
 app.use(cors({
-  origin: ["https://study-mate-ai-1-rdzs.onrender.com", "http://localhost:5173"],
+  origin: ["https://ai-seo-rank-tracker-1.onrender.com", "http://localhost:5173"],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
